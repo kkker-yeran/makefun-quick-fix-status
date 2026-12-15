@@ -6,10 +6,10 @@ import os
 import sys
 
 ENTRY = (
-    "Status: ✅ Quick fix shipped! Promised a one-line CSS patch on Tuesday; "
-    "three days later I've rewritten 41 files, added 2 migrations, and "
-    "rerouted auth. All 312 tests pass (12 new, 3 deleted for being wrong). "
-    "The button is centered now."
+    "Status: ✅ Quick fix shipped! Tuesday: 'just center the button, "
+    "one-line CSS.' Thursday: 41 files rewritten, 2 migrations, auth "
+    "rerouted. 312 tests pass (12 new, 3 deleted for lying). The button "
+    "is centered. Send help, and coffee."
 )
 
 MIN_LENGTH = 1
@@ -61,7 +61,11 @@ def main(argv=None):
     except ValueError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    write_entry(line, args.output)
+    try:
+        write_entry(line, args.output)
+    except OSError as error:
+        print(f"error: could not write {args.output}: {error}", file=sys.stderr)
+        return 1
     print(line)
     return 0
 
